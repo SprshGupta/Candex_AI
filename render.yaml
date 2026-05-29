@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: candex-nova-outbound
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    region: singapore   # change to: oregon / ohio / frankfurt / singapore
+    plan: starter       # starter ($7/mo) | standard ($25/mo) | pro ($85/mo)
+
+    # Port your app listens on
+    port: 7860
+
+    # Health check — Render will restart the container if this fails
+    healthCheckPath: /health
+
+    # All secrets injected at runtime — never baked into the image
+    envVars:
+      - key: GOOGLE_API_KEY
+        sync: false         # "sync: false" = Render prompts you to enter value in dashboard
+      - key: DEEPGRAM_API_KEY
+        sync: false
+      - key: CARTESIA_API_KEY
+        sync: false
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: LOCAL_SERVER_URL
+        sync: false         # set this to your Render service URL after first deploy
