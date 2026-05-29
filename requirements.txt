@@ -1,0 +1,13 @@
+# Core AI pipeline
+pipecat-ai[websocket,cartesia,google,silero,deepgram,runner]==0.0.105
+
+# Telephony
+twilio==9.10.9
+
+# Web server
+fastapi==0.121.2
+uvicorn[standard]==0.38.0
+
+# Utilities
+python-dotenv==1.2.1
+loguru==0.7.3

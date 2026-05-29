@@ -10,17 +10,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ffmpeg \
     && rm -rf /var/lib/apt/lists/*
 
-COPY pyproject.toml .
+COPY requirements.txt .
 
-# Install all dependencies into an isolated prefix so we can copy them cleanly
 RUN pip install --upgrade pip && \
-    pip install --prefix=/install \
-    "pipecat-ai[websocket,cartesia,google,silero,deepgram,runner]>=0.0.105" \
-    "twilio>=9.0.0" \
-    "fastapi>=0.121.0" \
-    "uvicorn[standard]>=0.38.0" \
-    "python-dotenv>=1.0.0" \
-    "loguru>=0.7.0"
+    pip install --prefix=/install --no-cache-dir -r requirements.txt
 
 # ── Runtime stage ──────────────────────────────────────────────────────────────
 FROM python:3.12-slim AS runtime
@@ -37,10 +30,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY --from=builder /install /usr/local
 
 # Copy application files
-COPY server.py .
-COPY server_utils.py .
-COPY bot.py .
-COPY prompt.md .
+COPY server.py server_utils.py bot.py prompt.md ./
 
 # Non-root user for security
 RUN useradd -m -u 1000 appuser && chown -R appuser:appuser /app
